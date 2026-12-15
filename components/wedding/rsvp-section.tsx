@@ -19,6 +19,8 @@ export function RSVPSection() {
   const [attendance, setAttendance] = useState("yes")
   const [usesBus, setUsesBus] = useState("")
   const [busPassengers, setBusPassengers] = useState("")
+  const [needsReturnTransport, setNeedsReturnTransport] = useState("")
+  const [returnTransportStop, setReturnTransportStop] = useState("")
   const [guestIdentifier, setGuestIdentifier] = useState("")
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
@@ -326,6 +328,69 @@ export function RSVPSection() {
                       )}
                     </div>
 
+                    <div className="space-y-4">
+                      <Label className="font-sans text-[10px] uppercase tracking-[0.2em] text-background/75 block">
+                        ¿Necesitarás transporte después de la boda?
+                      </Label>
+                      <RadioGroup
+                        value={needsReturnTransport}
+                        onValueChange={(value) => {
+                          setNeedsReturnTransport(value)
+                          if (value === "no") setReturnTransportStop("")
+                        }}
+                        className="flex flex-col sm:flex-row gap-5 sm:gap-10"
+                      >
+                        <div className="tap-target flex items-center gap-4">
+                          <RadioGroupItem value="yes" id="return-transport-yes" className="w-5 h-5 border-background/30 text-background" />
+                          <Label htmlFor="return-transport-yes" className="font-serif text-lg cursor-pointer touch-manipulation text-background leading-none">
+                            Sí
+                          </Label>
+                        </div>
+                        <div className="tap-target flex items-center gap-4">
+                          <RadioGroupItem value="no" id="return-transport-no" className="w-5 h-5 border-background/30 text-background" />
+                          <Label htmlFor="return-transport-no" className="font-serif text-lg cursor-pointer touch-manipulation text-background leading-none">
+                            No
+                          </Label>
+                        </div>
+                      </RadioGroup>
+
+                      {needsReturnTransport === "yes" && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          className="space-y-4 pt-1"
+                        >
+                          <Label className="font-sans text-[10px] uppercase tracking-[0.2em] text-background/75 block">
+                            ¿Qué destino te viene mejor?
+                          </Label>
+                          <RadioGroup
+                            value={returnTransportStop}
+                            onValueChange={setReturnTransportStop}
+                            className="flex flex-col sm:flex-row gap-5 sm:gap-10"
+                          >
+                            <div className="tap-target flex items-center gap-4">
+                              <RadioGroupItem value="Santa Eugenia" id="return-transport-santa-eugenia" className="w-5 h-5 border-background/30 text-background" />
+                              <Label htmlFor="return-transport-santa-eugenia" className="font-serif text-lg cursor-pointer touch-manipulation text-background leading-none">
+                                Santa Eugenia
+                              </Label>
+                            </div>
+                            <div className="tap-target flex items-center gap-4">
+                              <RadioGroupItem value="Boadilla" id="return-transport-boadilla" className="w-5 h-5 border-background/30 text-background" />
+                              <Label htmlFor="return-transport-boadilla" className="font-serif text-lg cursor-pointer touch-manipulation text-background leading-none">
+                                Boadilla
+                              </Label>
+                            </div>
+                            <div className="tap-target flex items-center gap-4">
+                              <RadioGroupItem value="Moncloa" id="return-transport-moncloa" className="w-5 h-5 border-background/30 text-background" />
+                              <Label htmlFor="return-transport-moncloa" className="font-serif text-lg cursor-pointer touch-manipulation text-background leading-none">
+                                Moncloa
+                              </Label>
+                            </div>
+                          </RadioGroup>
+                        </motion.div>
+                      )}
+                    </div>
+
                   </motion.div>
                 )}
 
@@ -349,6 +414,8 @@ export function RSVPSection() {
                 <input type="hidden" name="_replyto" value={WEDDING_CONFIG.formspree.replyTo} />
                 <input type="hidden" name="attendance" value={attendance} />
                 <input type="hidden" name="usesBus" value={usesBus} />
+                <input type="hidden" name="needsReturnTransport" value={needsReturnTransport} />
+                <input type="hidden" name="returnTransportStop" value={returnTransportStop} />
                 {guestIdentifier && <input type="hidden" name="guestIdentifier" value={guestIdentifier} />}
 
                 <button

@@ -1,74 +1,51 @@
 [
-  {
-    "id": "k7m2x9n3v5",
-    "name": "Bienvenida Y Andrés",
-    "email": "",
-    "group": "Familia Elena"
-  },
-  {
-    "id": "d3f6g1h8j2",
-    "name": "Mer Y Sebas",
-    "email": "",
-    "group": "Familia Elena"
-  },
-  {
-    "id": "l9p4o7i2u6",
-    "name": "Valeria y David",
-    "email": "",
-    "group": "Familia Elena"
-  },
-  {
-    "id": "q8w1e4r7t2",
-    "name": "Mónica",
-    "email": "",
-    "group": "Familia Fran"
-  },
-  {
-    "id": "a5s9d2f6g1",
-    "name": "Andrés Jiménez",
-    "email": "",
-    "group": "Familia Fran"
-  },
-  {
-    "id": "h3j7k2l8w0",
-    "name": "Cristina Palacio",
-    "email": "",
-    "group": "Familia Fran"
-  },
-  {
-    "id": "p1o5i9u3y4",
-    "name": "May Palacio",
-    "email": "",
-    "group": "Familia Fran"
-  },
-  {
-    "id": "z6x2c4v8b1",
-    "name": "Almudena Velasco",
-    "email": "",
-    "group": "Familia Fran"
-  },
-  {
-    "id": "n5m3q7w2e1",
-    "name": "Clara Palacio",
-    "email": "",
-    "group": "Familia Fran"
-  },
-  {
-    "id": "r4t6y8u1i0",
-    "name": "Guillermo Palacio",
-    "email": "",
-    "group": "Familia Fran"
-  },
-  {
-    "id": "o2p8a3s5d1",
-    "name": "Borja Palacio",
-    "email": "",
-    "group": "Familia Fran"
-  },
-  {
-    "id": "f4g6h8j1k3",
-    "name": "Alejandro Palacio",
-    "email": "",
-    "group": "Familia Fran"
-  }
+  { "id": "bienve-andres", "name": "Bienve y Andres", "email": "", "group": "Invitados" },
+  { "id": "tomi-antonio", "name": "Tomi y Antonio", "email": "", "group": "Invitados" },
+  { "id": "paco-conchi", "name": "Paco y Conchi", "email": "", "group": "Invitados" },
+  { "id": "isa", "name": "Isa", "email": "", "group": "Invitados" },
+  { "id": "lourdes-cris-ayla", "name": "Lourdes y Cris y Ayla", "email": "", "group": "Invitados" },
+  { "id": "mar-felipe", "name": "Mar y Felipe", "email": "", "group": "Invitados" },
+  { "id": "susana-tonito-claudia", "name": "Susana, Toñito y Claudia", "email": "", "group": "Invitados" },
+  { "id": "marta-emilio-ceci-samuel", "name": "Marta, Emilio, Ceci y Samuel", "email": "", "group": "Invitados" },
+  { "id": "maribel-isra-alvaro", "name": "Maribel, Isra y Alvaro", "email": "", "group": "Invitados" },
+  { "id": "alicia-paquilo-adri-javi", "name": "Alicia, Paquilo, Adri y Javi", "email": "", "group": "Invitados" },
+  { "id": "maria-jesus", "name": "Maria Jesus", "email": "", "group": "Invitados" },
+  { "id": "inma", "name": "Inma", "email": "", "group": "Invitados" },
+  { "id": "vero", "name": "Vero", "email": "", "group": "Invitados" },
+  { "id": "hector-novia-hector", "name": "Hector y Novia Hector", "email": "", "group": "Invitados" },
+  { "id": "lorena-rio-lucca-leo", "name": "Lorena, Rio, Lucca y Leo", "email": "", "group": "Invitados" },
+  { "id": "visi", "name": "Visi", "email": "", "group": "Invitados" },
+  { "id": "maricarmen-alberto-alberto", "name": "Maricarmen, Alberto y Alberto", "email": "", "group": "Invitados" },
+  { "id": "juanito", "name": "Juanito", "email": "", "group": "Invitados" },
+  { "id": "alejandro", "name": "Alejandro", "email": "", "group": "Invitados" },
+  { "id": "maribel-mariano-alex", "name": "Maribel, Mariano y Alex", "email": "", "group": "Invitados" },
+  { "id": "jose-javi", "name": "Jose y Javi", "email": "", "group": "Invitados" },
+  { "id": "pili-luis-miguel", "name": "Pili y Luis Miguel", "email": "", "group": "Invitados" },
+  { "id": "loli", "name": "Loli", "email": "", "group": "Invitados" },
+  { "id": "vito", "name": "Vito", "email": "", "group": "Invitados" },
+  { "id": "jose-mujer-jose", "name": "Jose, mujer Jose", "email": "", "group": "Invitados" },
+  { "id": "pili-gonzalo", "name": "Pili y Gonzalo", "email": "", "group": "Invitados" },
+  { "id": "sagrario", "name": "Sagrario", "email": "", "group": "Invitados" },
+  { "id": "fernanda", "name": "Fernanda", "email": "", "group": "Invitados" },
+  { "id": "maria-marido-maria-1", "name": "María, marido de María", "email": "", "group": "Invitados" },
+  { "id": "maria-marido-maria-2", "name": "María, marido de María", "email": "", "group": "Invitados" },
+  { "id": "nuri-polo", "name": "Nuri y Polo", "email": "", "group": "Invitados" },
+  { "id": "lidia-chis", "name": "Lidia y Chis", "email": "", "group": "Invitados" },
+  { "id": "lucia", "name": "Lucia", "email": "", "group": "Invitados" },
+  { "id": "marcos-claudia", "name": "Marcos y Claudia", "email": "", "group": "Invitados" },
+  { "id": "alex", "name": "Alex", "email": "", "group": "Invitados" },
+  { "id": "ruben-azul", "name": "Ruben y Azul", "email": "", "group": "Invitados" },
+  { "id": "adri", "name": "Adri", "email": "", "group": "Invitados" },
+  { "id": "sergio", "name": "Sergio", "email": "", "group": "Invitados" },
+  { "id": "raul", "name": "Raul", "email": "", "group": "Invitados" },
+  { "id": "andrea-carles", "name": "Andrea y Carles", "email": "", "group": "Invitados" },
+  { "id": "maria", "name": "María", "email": "", "group": "Invitados" },
+  { "id": "elena-jorge", "name": "Elena y Jorge", "email": "", "group": "Invitados" },
+  { "id": "nati-pablo", "name": "Nati y Pablo", "email": "", "group": "Invitados" },
+  { "id": "mer-sebas", "name": "Mer y Sebas", "email": "", "group": "Invitados" },
+  { "id": "valeria-david", "name": "Valeria y David", "email": "", "group": "Invitados" },
+  { "id": "sandra-alberto", "name": "Sandra y Alberto", "email": "", "group": "Invitados" },
+  { "id": "miriam-cesar", "name": "Miriam y Cesar", "email": "", "group": "Invitados" },
+  { "id": "naiara-jaime", "name": "Naiara y Jaime", "email": "", "group": "Invitados" },
+  { "id": "carlota-novio-carlota", "name": "Carlota y novio Carlota", "email": "", "group": "Invitados" }
 ]

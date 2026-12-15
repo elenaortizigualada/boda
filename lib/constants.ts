@@ -152,7 +152,7 @@ export const WEDDING_CONFIG = {
     {
       question: "¿Cuál es el código de vestimenta?",
       answer:
-        "El código de vestimenta es etiqueta opcional. Se recomienda traje oscuro o esmoquin para los hombres y vestido de cóctel o noche para las mujeres. Como la ceremonia es en iglesia y la celebración en finca, os sugerimos un calzado cómodo para ambos entornos.",
+        "Queremos que os sintáis cómodos y disfrutéis del día, pero la boda será formal. Al ser una boda de día, no hace falta llevar traje de noche: elegid un look arreglado y elegante con el que os sintáis a gusto.",
     },
     {
       question: "¿A qué hora debo llegar?",
@@ -173,11 +173,6 @@ export const WEDDING_CONFIG = {
       question: "¿Dónde podemos alojarnos?",
       answer:
         "Si venís de fuera, os recomendamos alojaros en Madrid o en Alcalá de Henares para tener mejor acceso tanto a la ceremonia como a la celebración. Si lo necesitáis, os ayudaremos encantados con sugerencias según vuestra zona de salida.",
-    },
-    {
-      question: "¿Puedo hacer fotos durante la ceremonia?",
-      answer:
-        "Os pedimos una ceremonia sin móviles. Guardad teléfonos y cámaras durante los votos para vivir el momento plenamente. Nuestro fotógrafo capturará todo y compartiremos las fotos después de la boda.",
     },
   ],
 
