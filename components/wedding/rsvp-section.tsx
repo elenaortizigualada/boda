@@ -21,6 +21,7 @@ export function RSVPSection() {
   const [busPassengers, setBusPassengers] = useState("")
   const [needsReturnTransport, setNeedsReturnTransport] = useState("")
   const [returnTransportStop, setReturnTransportStop] = useState("")
+  const [returnTransportPassengers, setReturnTransportPassengers] = useState("")
   const [guestIdentifier, setGuestIdentifier] = useState("")
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
@@ -336,7 +337,10 @@ export function RSVPSection() {
                         value={needsReturnTransport}
                         onValueChange={(value) => {
                           setNeedsReturnTransport(value)
-                          if (value === "no") setReturnTransportStop("")
+                          if (value === "no") {
+                            setReturnTransportStop("")
+                            setReturnTransportPassengers("")
+                          }
                         }}
                         className="flex flex-col sm:flex-row gap-5 sm:gap-10"
                       >
@@ -387,6 +391,26 @@ export function RSVPSection() {
                               </Label>
                             </div>
                           </RadioGroup>
+
+                          <div className="space-y-3">
+                            <Label
+                              htmlFor="returnTransportPassengers"
+                              className="font-sans text-[10px] uppercase tracking-[0.2em] text-background/75"
+                            >
+                              ¿Cuántas personas necesitarán transporte?
+                            </Label>
+                            <Input
+                              id="returnTransportPassengers"
+                              name="returnTransportPassengers"
+                              type="number"
+                              min="1"
+                              value={returnTransportPassengers}
+                              onChange={(e) => setReturnTransportPassengers(e.target.value)}
+                              required
+                              className="bg-transparent border-background/25 focus:border-background text-background placeholder:text-background/30 h-12 sm:h-14 text-base transition-colors duration-300 ease-out"
+                            />
+                            <ValidationError field="returnTransportPassengers" errors={state.errors} />
+                          </div>
                         </motion.div>
                       )}
                     </div>
@@ -416,6 +440,7 @@ export function RSVPSection() {
                 <input type="hidden" name="usesBus" value={usesBus} />
                 <input type="hidden" name="needsReturnTransport" value={needsReturnTransport} />
                 <input type="hidden" name="returnTransportStop" value={returnTransportStop} />
+                <input type="hidden" name="returnTransportPassengers" value={returnTransportPassengers} />
                 {guestIdentifier && <input type="hidden" name="guestIdentifier" value={guestIdentifier} />}
 
                 <button
