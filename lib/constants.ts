@@ -152,7 +152,7 @@ export const WEDDING_CONFIG = {
     {
       question: "¿Cuál es el código de vestimenta?",
       answer:
-        "Queremos que os sintáis cómodos y disfrutéis del día, pero la boda será formal. Al ser una boda de día, no hace falta llevar traje de noche: elegid un look arreglado y elegante con el que os sintáis a gusto.",
+        "Nos gustaría que vinierais con un look formal, pero sobre todo queremos que os sintáis a gusto. Elegid algo con lo que podáis disfrutar de la boda y bailar todo el día!",
     },
     {
       question: "¿A qué hora debo llegar?",
