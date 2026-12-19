@@ -16,10 +16,17 @@ export function Navigation({ isVisible }: { isVisible: boolean }) {
     () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches
   )
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [rsvpHref, setRsvpHref] = useState("/rsvp")
   const mobileDialogRef = useRef<HTMLDivElement | null>(null)
   const lastFocusedElementRef = useRef<HTMLElement | null>(null)
   const reduceMotion = useReducedMotion()
   const activeSectionLabel = navItems.find((item) => item.href === activeSection)?.label ?? "Inicio"
+
+  useEffect(() => {
+    if (window.location.search) {
+      setRsvpHref(`/rsvp${window.location.search}`)
+    }
+  }, [])
 
   useEffect(() => {
     const mql = window.matchMedia("(min-width: 1024px)")
@@ -179,7 +186,7 @@ export function Navigation({ isVisible }: { isVisible: boolean }) {
 
             {/* Botón de confirmación - escritorio */}
             <a
-              href="/rsvp"
+              href={rsvpHref}
               className="hidden lg:inline-flex items-center justify-center px-8 py-3 border border-foreground text-foreground hover:bg-foreground hover:text-background transition-all duration-500 font-sans text-[11px] uppercase tracking-[0.2em]"
             >
               Confirmar asistencia
@@ -288,7 +295,7 @@ export function Navigation({ isVisible }: { isVisible: boolean }) {
                     className="pt-5"
                   >
                     <a
-                      href="/rsvp"
+                      href={rsvpHref}
                       onClick={() => setIsMobileMenuOpen(false)}
                       className="tap-target inline-flex items-center justify-center px-8 sm:px-12 py-3 border border-white/80 text-white hover:bg-white hover:text-black transition-colors duration-300 font-sans text-[11px] sm:text-sm uppercase tracking-[0.16em] sm:tracking-[0.2em] touch-manipulation"
                     >

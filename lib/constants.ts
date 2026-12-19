@@ -188,6 +188,11 @@ export const WEDDING_CONFIG = {
     subject: "Nueva Respuesta - Boda Elena & Fran",
   },
 
+  rsvpAutomation: {
+    url: "https://script.google.com/macros/s/AKfycbwZbCy4a8b5h_Zyg2Vf8Xo0A66YE8Pfhj3Zkkl8Gv_fxG1MYSGOlQ6P3H3hI6RKElDMMg/exec",
+    token: "elena-fran-rsvp-2026",
+  },
+
   // Límites de invitados
   maxGuestsPerInvitation: 5,
 

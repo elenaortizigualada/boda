@@ -1,12 +1,19 @@
 "use client"
 
 import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { MOTION_CONFIG } from "@/lib/constants"
 
 export function StorySection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
+  const [rsvpHref, setRsvpHref] = useState("/rsvp")
+
+  useEffect(() => {
+    if (window.location.search) {
+      setRsvpHref(`/rsvp${window.location.search}`)
+    }
+  }, [])
 
   return (
     <section id="story" className="scroll-mt-24 sm:scroll-mt-28 section-mobile-relaxed bg-secondary">
@@ -28,7 +35,7 @@ export function StorySection() {
             Y nos encantaría compartir este día tan especial con vosotros.
           </p>
           <a
-            href="/rsvp"
+            href={rsvpHref}
             className="tap-target mt-9 inline-flex items-center justify-center border border-foreground/60 px-7 py-3 font-sans text-[10px] uppercase tracking-[0.2em] text-foreground transition-colors duration-300 hover:bg-foreground hover:text-background"
           >
             Confirmar asistencia

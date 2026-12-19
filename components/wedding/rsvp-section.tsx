@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, useInView } from "framer-motion"
-import { useRef, useState, useEffect } from "react"
+import { useRef, useState, useEffect, type FormEvent } from "react"
 import { useForm, ValidationError } from "@formspree/react"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -19,7 +19,11 @@ export function RSVPSection() {
   const [attendance, setAttendance] = useState("yes")
   const [usesBus, setUsesBus] = useState("")
   const [busPassengers, setBusPassengers] = useState("")
+  const [needsReturnTransport, setNeedsReturnTransport] = useState("")
+  const [returnTransportStop, setReturnTransportStop] = useState("")
+  const [returnTransportPassengers, setReturnTransportPassengers] = useState("")
   const [guestIdentifier, setGuestIdentifier] = useState("")
+  const [guestId, setGuestId] = useState("")
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
 
@@ -64,7 +68,7 @@ export function RSVPSection() {
 
   // Pre-llenar datos del invitado
   useEffect(() => {
-    if (typeof window === "undefined" || guests.length === 0) return
+    if (typeof window === "undefined") return
 
     const urlParams = new URLSearchParams(window.location.search)
     const code = urlParams.get("code")
@@ -72,23 +76,63 @@ export function RSVPSection() {
 
     if (code) {
       setGuestIdentifier(`Code: ${code}`)
+      setGuestId(code)
+    } else if (guestParam) {
+      const guestName = guestParam.replace(/\+/g, " ")
+      setGuestIdentifier(guestName)
+    }
+
+    if (guests.length === 0) return
+
+    if (code) {
       const guest = findGuestByCode(guests, code)
       if (guest) {
+        setGuestId(String(guest.id))
         const [fName, ...lName] = guest.name.split(" ")
         setFirstName(fName)
         setLastName(lName.join(" "))
       }
     } else if (guestParam) {
       const guestName = guestParam.replace(/\+/g, " ")
-      setGuestIdentifier(guestName)
       const guest = findGuestByName(guests, guestName)
       if (guest) {
+        setGuestId(String(guest.id))
         const [fName, ...lName] = guest.name.split(" ")
         setFirstName(fName)
         setLastName(lName.join(" "))
       }
     }
   }, [guests])
+
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const formData = new FormData(event.currentTarget)
+    const codeFromUrl = typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("code") || ""
+      : ""
+    const resolvedGuestId = guestId || codeFromUrl
+
+    if (resolvedGuestId) {
+      const guestIdInput = event.currentTarget.querySelector<HTMLInputElement>('input[name="guestId"]')
+      if (guestIdInput) guestIdInput.value = resolvedGuestId
+      formData.set("guestId", resolvedGuestId)
+    }
+
+    const payload = Object.fromEntries(
+      Array.from(formData.entries()).map(([key, value]) => [key, String(value)]),
+    )
+
+    payload.token = WEDDING_CONFIG.rsvpAutomation.token
+
+    void fetch(WEDDING_CONFIG.rsvpAutomation.url, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify(payload),
+    }).catch((error) => {
+      console.error("No se pudo sincronizar la respuesta con Google Sheets:", error)
+    })
+
+    handleSubmit(event)
+  }
 
   return (
     <section id="rsvp" className="rsvp-light scroll-mt-24 sm:scroll-mt-28 section-mobile-relaxed section-divider-top bg-background text-foreground relative overflow-hidden">
@@ -167,7 +211,7 @@ export function RSVPSection() {
 
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-7">
+              <form onSubmit={handleFormSubmit} className="space-y-6 sm:space-y-7">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-3">
                     <Label
@@ -326,6 +370,92 @@ export function RSVPSection() {
                       )}
                     </div>
 
+                    <div className="space-y-4">
+                      <Label className="font-sans text-[10px] uppercase tracking-[0.2em] text-background/75 block">
+                        ¿Necesitarás transporte después de la boda?
+                      </Label>
+                      <RadioGroup
+                        value={needsReturnTransport}
+                        onValueChange={(value) => {
+                          setNeedsReturnTransport(value)
+                          if (value === "no") {
+                            setReturnTransportStop("")
+                            setReturnTransportPassengers("")
+                          }
+                        }}
+                        className="flex flex-col sm:flex-row gap-5 sm:gap-10"
+                      >
+                        <div className="tap-target flex items-center gap-4">
+                          <RadioGroupItem value="yes" id="return-transport-yes" className="w-5 h-5 border-background/30 text-background" />
+                          <Label htmlFor="return-transport-yes" className="font-serif text-lg cursor-pointer touch-manipulation text-background leading-none">
+                            Sí
+                          </Label>
+                        </div>
+                        <div className="tap-target flex items-center gap-4">
+                          <RadioGroupItem value="no" id="return-transport-no" className="w-5 h-5 border-background/30 text-background" />
+                          <Label htmlFor="return-transport-no" className="font-serif text-lg cursor-pointer touch-manipulation text-background leading-none">
+                            No
+                          </Label>
+                        </div>
+                      </RadioGroup>
+
+                      {needsReturnTransport === "yes" && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          className="space-y-4 pt-1"
+                        >
+                          <Label className="font-sans text-[10px] uppercase tracking-[0.2em] text-background/75 block">
+                            ¿Qué destino te viene mejor?
+                          </Label>
+                          <RadioGroup
+                            value={returnTransportStop}
+                            onValueChange={setReturnTransportStop}
+                            className="flex flex-col sm:flex-row gap-5 sm:gap-10"
+                          >
+                            <div className="tap-target flex items-center gap-4">
+                              <RadioGroupItem value="Santa Eugenia" id="return-transport-santa-eugenia" className="w-5 h-5 border-background/30 text-background" />
+                              <Label htmlFor="return-transport-santa-eugenia" className="font-serif text-lg cursor-pointer touch-manipulation text-background leading-none">
+                                Santa Eugenia
+                              </Label>
+                            </div>
+                            <div className="tap-target flex items-center gap-4">
+                              <RadioGroupItem value="Boadilla" id="return-transport-boadilla" className="w-5 h-5 border-background/30 text-background" />
+                              <Label htmlFor="return-transport-boadilla" className="font-serif text-lg cursor-pointer touch-manipulation text-background leading-none">
+                                Boadilla
+                              </Label>
+                            </div>
+                            <div className="tap-target flex items-center gap-4">
+                              <RadioGroupItem value="Moncloa" id="return-transport-moncloa" className="w-5 h-5 border-background/30 text-background" />
+                              <Label htmlFor="return-transport-moncloa" className="font-serif text-lg cursor-pointer touch-manipulation text-background leading-none">
+                                Moncloa
+                              </Label>
+                            </div>
+                          </RadioGroup>
+
+                          <div className="space-y-3">
+                            <Label
+                              htmlFor="returnTransportPassengers"
+                              className="font-sans text-[10px] uppercase tracking-[0.2em] text-background/75"
+                            >
+                              ¿Cuántas personas necesitarán transporte?
+                            </Label>
+                            <Input
+                              id="returnTransportPassengers"
+                              name="returnTransportPassengers"
+                              type="number"
+                              min="1"
+                              value={returnTransportPassengers}
+                              onChange={(e) => setReturnTransportPassengers(e.target.value)}
+                              required
+                              className="bg-transparent border-background/25 focus:border-background text-background placeholder:text-background/30 h-12 sm:h-14 text-base transition-colors duration-300 ease-out"
+                            />
+                            <ValidationError field="returnTransportPassengers" errors={state.errors} />
+                          </div>
+                        </motion.div>
+                      )}
+                    </div>
+
                   </motion.div>
                 )}
 
@@ -349,6 +479,9 @@ export function RSVPSection() {
                 <input type="hidden" name="_replyto" value={WEDDING_CONFIG.formspree.replyTo} />
                 <input type="hidden" name="attendance" value={attendance} />
                 <input type="hidden" name="usesBus" value={usesBus} />
+                <input type="hidden" name="needsReturnTransport" value={needsReturnTransport} />
+                <input type="hidden" name="returnTransportStop" value={returnTransportStop} />
+                <input type="hidden" name="guestId" value={guestId} />
                 {guestIdentifier && <input type="hidden" name="guestIdentifier" value={guestIdentifier} />}
 
                 <button
